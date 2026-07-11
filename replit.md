@@ -1,6 +1,6 @@
-# [Project name]
+# Makeup Studio by Kareena
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A premium luxury bridal makeup artist website for Kareena Madhwani's freelance makeup brand based in Indore, MP.
 
 ## Run & Operate
 
