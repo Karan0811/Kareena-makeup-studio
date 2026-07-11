@@ -1,18 +1,20 @@
 {
-  "name": "workspace",
-  "version": "0.0.0",
+  "name": "makeup-studio-kareena",
+  "version": "1.0.0",
+  "private": true,
   "license": "MIT",
   "scripts": {
-    "preinstall": "sh -c 'rm -f package-lock.json yarn.lock; case \"$npm_config_user_agent\" in pnpm/*) ;; *) echo \"Use pnpm instead\" >&2; exit 1 ;; esac'",
-    "build": "pnpm run typecheck && pnpm -r --if-present run build",
-    "typecheck:libs": "tsc --build",
-    "typecheck": "pnpm run typecheck:libs && pnpm -r --filter \"./artifacts/**\" --filter \"./scripts\" --if-present run typecheck"
-  },
-  "private": true,
-  "dependencies": {
-    "@replit/connectors-sdk": "^0.4.1"
+    "dev": "concurrently -n server,client -c blue,magenta \"pnpm --filter server run dev\" \"pnpm --filter client run dev\"",
+    "dev:client": "pnpm --filter client run dev",
+    "dev:server": "pnpm --filter server run dev",
+    "build": "pnpm run typecheck && pnpm --filter client run build && pnpm --filter server run build",
+    "start": "pnpm --filter server run start",
+    "lint": "pnpm -r --if-present run lint",
+    "typecheck": "pnpm -r --if-present run typecheck",
+    "db:push": "pnpm --filter shared run db:push"
   },
   "devDependencies": {
+    "concurrently": "^9.1.2",
     "prettier": "^3.9.4",
     "typescript": "~5.9.3"
   }
